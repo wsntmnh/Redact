@@ -410,7 +410,7 @@ struct ContentView: View {
                 .shadow(color: .black.opacity(0.20), radius: 14, y: 5)
                 .position(x: geo.size.width / 2, y: geo.size.height / 2)
                 .gesture(manualDragGesture(k: k, dispSize: CGSize(width: dispW, height: dispH)))
-                .onLongPressGesture(minimumDuration: 0.3, pressing: { pressing in
+                .onLongPressGesture(minimumDuration: 0.3, perform: {}, onPressingChanged: { pressing in
                     if !manualMode { peeking = pressing }
                 })
             }
@@ -713,7 +713,7 @@ struct ContentView: View {
             Image(systemName: "list.bullet.rectangle")
                 .frame(width: 34, height: 34)
                 .background(Color(.secondarySystemFill), in: Circle())
-                .foregroundStyle(findings.isEmpty ? .primary : .indigo)
+                .foregroundStyle(findings.isEmpty ? Color.primary : Color.indigo)
         }
         .buttonStyle(.plain)
     }
