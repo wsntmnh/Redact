@@ -30,7 +30,7 @@ func hslColor(h: CGFloat, s: CGFloat, l: CGFloat, alpha: CGFloat = 1) -> Color {
 func colorToHex(_ color: Color) -> String {
     let ui = UIColor(color)
     var r: CGFloat = 0, g: CGFloat = 0, b: CGFloat = 0, a: CGFloat = 0
-    ui.getRed(&r, &g: &g, &b: &b, alpha: &a)
+    ui.getRed(&r, green: &g, blue: &b, alpha: &a)
     return String(format: "#%02X%02X%02X", Int(r * 255), Int(g * 255), Int(b * 255))
 }
 
