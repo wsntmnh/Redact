@@ -281,7 +281,14 @@ struct ExportSheet: View {
                 if let img = exportImage {
                     ActivityView(activityItems: [img]) { completed in
                         showShare = false
-                        if !completed { onToast("share_cancelled") }
+                        if completed {
+                            // 导出成功后回到主界面（分享完成时系统已关掉分享页，
+                            // 这里再关掉导出页）
+                            dismiss()
+                            haptic(.medium)
+                        } else {
+                            onToast("share_cancelled")
+                        }
                     }
                 }
             }
