@@ -167,6 +167,39 @@ final class RedactTests: XCTestCase {
         XCTAssertNotNil(out.cgImage)
     }
 
+    // MARK: - Rotate (90° clockwise)
+
+    func testRotate90SwapsDimensions() {
+        let w = 100, h = 60
+        UIGraphicsBeginImageContextWithOptions(CGSize(width: w, height: h), true, 1)
+        UIColor.systemBlue.setFill()
+        UIRectFill(CGRect(x: 0, y: 0, width: w, height: h))
+        let image = UIGraphicsGetImageFromCurrentImageContext()
+        UIGraphicsEndImageContext()
+        guard let image = image else { XCTFail("no test image"); return }
+        let rotated = OCR.rotate90Clockwise(image)
+        XCTAssertEqual(rotated.cgImage?.width, h)
+        XCTAssertEqual(rotated.cgImage?.height, w)
+        // rotating 4 times returns to the original dimensions
+        let back = OCR.rotate90Clockwise(OCR.rotate90Clockwise(OCR.rotate90Clockwise(rotated)))
+        XCTAssertEqual(back.cgImage?.width, w)
+        XCTAssertEqual(back.cgImage?.height, h)
+    }
+
+    func testRotateRectTransform() {
+        // (x, y, w, h) in a W×H image -> (H - y - h, x, h, w) in the H×W image
+        let W: CGFloat = 100, H: CGFloat = 60
+        let r = PixelRect(x: 10, y: 5, width: 20, height: 15)
+        let nr = PixelRect(x: H - r.y - r.height, y: r.x, width: r.height, height: r.width)
+        XCTAssertEqual(nr.x, 40)
+        XCTAssertEqual(nr.y, 10)
+        XCTAssertEqual(nr.width, 15)
+        XCTAssertEqual(nr.height, 20)
+        // stays inside the rotated bounds
+        XCTAssertTrue(nr.x >= 0 && nr.x + nr.width <= H)
+        XCTAssertTrue(nr.y >= 0 && nr.y + nr.height <= W)
+    }
+
     // MARK: - Dedupe
 
     func testDedupeNearDuplicates() {
