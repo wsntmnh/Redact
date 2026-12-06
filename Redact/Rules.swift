@@ -232,7 +232,7 @@ enum Rules {
             RuleDef(kind: .address, label: "地址", pattern: #"[\u4e00-\u9fa5]{2,8}(?:省|自治区|特别行政区|市|自治州|地区|区|县|旗)[\u4e00-\u9fa50-9A-Za-z\s\-·]{1,22}(?:路|街|大道|大街|道|巷|弄|胡同|镇|乡|村|街道|小区|花园|公寓|大厦|广场|中心|家园|新村|苑|园|号楼|栋|幢|单元|号|室)[\u4e00-\u9fa50-9A-Za-z\s\-·#号楼栋幢单元层室座]{0,26}"#, priority: 75, transform: { $0.trimmingCharacters(in: .whitespaces) }),
             RuleDef(kind: .address, label: "地址", pattern: #"[\u4e00-\u9fa5]{2,12}(?:路|街|大道|大街|巷|弄|胡同)\s*\d{1,5}\s*号[\u4e00-\u9fa50-9A-Za-z\s\-·#号楼栋幢单元层室座]{0,24}"#, priority: 74, transform: { $0.trimmingCharacters(in: .whitespaces) }),
             RuleDef(kind: .address, label: "地址", pattern: #"[\u4e00-\u9fa5]{2,14}(?:小区|花园|公寓|大厦|广场|中心|家园|新村|雅苑|景园|名苑|世纪城|国际|华府|首府|湾|院)\s*[A-Za-z0-9一二三四五六七八九十]{1,5}\s*(?:号楼|栋|幢|座|单元|期)[\u4e00-\u9fa50-9A-Za-z\s\-·#号楼栋幢单元层室座]{0,20}"#, priority: 74, transform: { $0.trimmingCharacters(in: .whitespaces) }),
-            RuleDef(kind: .plate, label: "车牌", pattern: #"[京津沪渝冀豫云辽黑湘皖鲁新苏浙赣鄂桂甘晋蒙陕吉闽贵粤青藏川宁琼][A-Z][·•-\s]?[A-Z0-9]{5,6}"#, priority: 70),
+            RuleDef(kind: .plate, label: "车牌", pattern: #"[京津沪渝冀豫云辽黑湘皖鲁新苏浙赣鄂桂甘晋蒙陕吉闽贵粤青藏川宁琼][·•-\s]?[A-Z][·•-\s]?[A-Z0-9]{5,6}"#, options: .caseInsensitive, priority: 70),
             RuleDef(kind: .code, label: "长数字", pattern: #"(?<!\d)\d(?:[ -]?\d){7,}(?!\d)"#, priority: 20, validate: { v in
                 let ns = v as NSString
                 let dateRe = try! NSRegularExpression(pattern: #"^\d{4}[-/]\d{1,2}[-/]\d{1,2}$"#)
