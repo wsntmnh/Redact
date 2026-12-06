@@ -81,6 +81,9 @@
 			);
 			dependencies = (
 			);
+			fileSystemSynchronizedGroups = (
+				89B89D5355B3481CBAB2DD80 /* Redact */,
+			);
 			name = Redact;
 			productName = Redact;
 			productReference = 62AE7986828E4532874ABD0E /* Redact.app */;
@@ -98,6 +101,9 @@
 			);
 			dependencies = (
 				439CAA2200264F9AB8D5CF22 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				752D46EA349A401E86F30B35 /* RedactTests */,
 			);
 			name = RedactTests;
 			productName = RedactTests;
