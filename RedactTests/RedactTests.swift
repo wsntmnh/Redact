@@ -68,6 +68,28 @@ final class RedactTests: XCTestCase {
         XCTAssertTrue(hits.contains { $0.kind == .plate })
     }
 
+    func testPlateLowercaseOcr() {
+        // Vision OCR often returns lowercase letters — must still match
+        let hits = Rules.matchRules(line: "车牌 京a12345")
+        XCTAssertTrue(hits.contains { $0.kind == .plate && $0.text == "京a12345" })
+    }
+
+    func testPlateSpaceAfterProvince() {
+        // OCR often inserts a space after the province character
+        let hits = Rules.matchRules(line: "车牌 京 A12345")
+        XCTAssertTrue(hits.contains { $0.kind == .plate })
+    }
+
+    func testPlateNewEnergy() {
+        let hits = Rules.matchRules(line: "车牌 京AD12345")
+        XCTAssertTrue(hits.contains { $0.kind == .plate && $0.text == "京AD12345" })
+    }
+
+    func testPlateDotSeparator() {
+        let hits = Rules.matchRules(line: "车牌 京A·12345")
+        XCTAssertTrue(hits.contains { $0.kind == .plate })
+    }
+
     func testUrlDetected() {
         let hits = Rules.matchRules(line: "访问 https://example.com/path 了解更多")
         XCTAssertTrue(hits.contains { $0.kind == .url })
