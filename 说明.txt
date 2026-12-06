@@ -1,0 +1,12 @@
+隐码 Redact — 截图隐私打码（原生 iOS App）
+
+版本：1.0.0 (build 1)
+Bundle ID：com.shidongliang.redact
+显示名：隐码
+
+来源：Scripting 脚本 Redact（隐码）v0.2.0（MIT）的原生 SwiftUI 重写。
+功能：打开即载入最新截图，Vision OCR + 本地规则自动识别手机号、身份证、银行卡、
+邮箱、网址、车牌、验证码、密码、姓名、出生日期、地址、人脸、二维码，在设备本地
+用马赛克 / 纯色 / 模糊 / 彩虹遮盖；点选审核、手动框选、导出无 EXIF 的 PNG。
+
+安装：未签名 IPA，用 Sideloadly / AltStore 以 Apple ID 自签安装。
