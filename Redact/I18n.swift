@@ -99,6 +99,7 @@ enum I18n {
         "peek_label": [.zh: "按住对比原图", .en: "Hold to peek original"],
         "copy": [.zh: "复制", .en: "Copy"],
         "export": [.zh: "导出", .en: "Export"],
+        "rotate": [.zh: "旋转", .en: "Rotate"],
         "save_short": [.zh: "保存", .en: "Save"],
         "export_title": [.zh: "导出无隐私截图", .en: "Export Clean Image"],
         "export_summary": [.zh: "PNG 无损导出 · 已遮挡 {n} 处区域", .en: "Lossless PNG · {n} regions covered"],
