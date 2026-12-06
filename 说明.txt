@@ -1,6 +1,6 @@
 隐码 Redact — 截图隐私打码（原生 iOS App）
 
-版本：1.0.1 (build 2)
+版本：1.0.2 (build 3)
 Bundle ID：com.shidongliang.redact
 显示名：隐码
 
