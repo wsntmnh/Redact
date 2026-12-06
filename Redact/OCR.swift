@@ -54,6 +54,25 @@ enum OCR {
         return PreparedImage(image: ui, width: targetW, height: targetH, scale: 1)
     }
 
+    // MARK: - rotate90Clockwise: editor rotate button (90° clockwise)
+
+    /// Rotate an image 90° clockwise. Works in pixels (scale 1, orientation .up)
+    /// so the result feeds cleanly back into `prepare`.
+    static func rotate90Clockwise(_ image: UIImage) -> UIImage {
+        guard let cg = image.cgImage else { return image }
+        let w = CGFloat(cg.width)
+        let h = CGFloat(cg.height)
+        let newSize = CGSize(width: h, height: w)
+        UIGraphicsBeginImageContextWithOptions(newSize, false, 1)
+        guard let ctx = UIGraphicsGetCurrentContext() else { return image }
+        ctx.translateBy(x: h / 2, y: w / 2)
+        ctx.rotate(by: .pi / 2)
+        ctx.draw(cg, in: CGRect(x: -w / 2, y: -h / 2, width: w, height: h))
+        let out = UIGraphicsGetImageFromCurrentImageContext()
+        UIGraphicsEndImageContext()
+        return out ?? image
+    }
+
     // MARK: - readLines: Vision OCR
 
     static func readLines(_ prep: PreparedImage) -> [TextLine] {
