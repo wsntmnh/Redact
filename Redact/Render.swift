@@ -50,8 +50,8 @@ enum Render {
             return PixelRect(x: CGFloat(x0), y: CGFloat(y0), width: CGFloat(x1 - x0), height: CGFloat(y1 - y0))
         }
 
-        func fillRect(_ r: PixelRect, r: Int, g: Int, b: Int) {
-            let cr = clampRect(r)
+        func fillRect(_ rect: PixelRect, r: Int, g: Int, b: Int) {
+            let cr = clampRect(rect)
             guard cr.width > 0, cr.height > 0 else { return }
             let x0 = Int(cr.x), y0 = Int(cr.y), x1 = Int(cr.x + cr.width), y1 = Int(cr.y + cr.height)
             for y in y0..<y1 {
@@ -117,7 +117,7 @@ enum Render {
         func blurRect(_ r: PixelRect, radius: CGFloat) -> Bool {
             let cr = clampRect(r)
             guard cr.width > 0, cr.height > 0 else { return false }
-            guard let full = CIImage(cgImage: cg) else { return false }
+            let full = CIImage(cgImage: cg)
             let cropRect = CGRect(x: cr.x, y: CGFloat(H) - cr.y - cr.height, width: cr.width, height: cr.height)
             let cropped = full.cropped(to: cropRect)
             guard let filter = CIFilter(name: "CIGaussianBlur") else { return false }
