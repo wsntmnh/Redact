@@ -5,7 +5,7 @@ import SwiftUI
 import UIKit
 import Vision
 
-struct PixelRect: Equatable {
+struct PixelRect: Equatable, Codable {
     var x: CGFloat
     var y: CGFloat
     var width: CGFloat
@@ -75,7 +75,7 @@ struct BarcodeObservation {
     var symbology: String
 }
 
-enum MaskStyle: String, CaseIterable {
+enum MaskStyle: String, CaseIterable, Codable {
     case mosaic, solid, blur, rainbow
 }
 
