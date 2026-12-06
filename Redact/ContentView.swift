@@ -680,6 +680,43 @@ struct ContentView: View {
             )
     }
 
+    private var rotateButton: some View {
+        Button {
+            rotateImage()
+        } label: {
+            Image(systemName: "rotate.right")
+                .frame(width: 34, height: 32)
+                .background(Color(.secondarySystemFill), in: RoundedRectangle(cornerRadius: 8))
+                .foregroundStyle(.primary)
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(I18n.t("rotate", lang))
+    }
+
+    // MARK: - Rotate (90° clockwise): rotate the image and transform every
+    // finding rect so toggles and manual boxes survive the rotation.
+    // (x, y, w, h) in a W×H image -> (H - y - h, x, h, w) in the H×W image.
+
+    private func rotateImage() {
+        guard let prep = prep else { return }
+        let oldW = CGFloat(prep.width)
+        let oldH = CGFloat(prep.height)
+        let rotated = OCR.rotate90Clockwise(prep.image)
+        let newPrep = OCR.prepare(rotated)
+        Findings.currentPrep = newPrep
+        let rotatedFindings = findings.map { f -> Finding in
+            var nf = f
+            let r = f.rect
+            nf.rect = PixelRect(x: oldH - r.y - r.height, y: r.x, width: r.height, height: r.width)
+            return nf
+        }
+        self.prep = newPrep
+        self.findings = rotatedFindings
+        exportImage = nil
+        draftBox = nil
+        haptic(.light)
+    }
+
     private var settingsCircleButton: some View {
         Button {
             showSettings = true
@@ -729,6 +766,7 @@ struct ContentView: View {
                 .pickerStyle(.segmented)
                 manualButton
                 peekButton
+                rotateButton
             }
             HStack(spacing: 8) {
                 settingsCircleButton
