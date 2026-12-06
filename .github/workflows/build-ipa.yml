@@ -28,12 +28,12 @@ jobs:
         run: |
           xcodebuild -list -project Redact.xcodeproj
 
-      - name: Run unit tests
+      - name: Build unit tests (compile check; no simulator on this runner)
         run: |
-          xcodebuild test -project Redact.xcodeproj \
+          xcodebuild build-for-testing -project Redact.xcodeproj \
             -scheme Redact \
             -configuration Debug \
-            -destination 'platform=iOS Simulator,name=iPhone 16,OS=latest' \
+            -sdk iphoneos \
             -derivedDataPath build/dd-test \
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
