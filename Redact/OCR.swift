@@ -167,11 +167,11 @@ enum OCR {
         let s = max(0, min(start, textLen))
         let e = max(0, min(end, textLen))
         guard e > s else { return nil }
-        // primary: Vision boundingBox(for:) — takes a Range<String.Index>
-        if let obs = line.observation {
+        // primary: Vision boundingBox(for:) lives on the top candidate (VNRecognizedText)
+        if let obs = line.observation, let candidate = obs.topCandidates(1).first {
             let startIdx = String.Index(utf16Offset: s, in: text)
             let endIdx = String.Index(utf16Offset: e, in: text)
-            if let quad = try? obs.boundingBox(for: startIdx..<endIdx) {
+            if let quad = try? candidate.boundingBox(for: startIdx..<endIdx) {
                 let W = CGFloat(prep.width)
                 let H = CGFloat(prep.height)
                 // quad is normalized bottom-left; use its bounding box
